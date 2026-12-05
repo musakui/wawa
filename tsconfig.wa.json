@@ -4,6 +4,7 @@
 		"noLib": true,
 		"noEmit": true,
 		"noImplicitReturns": true,
+		"allowImportingTsExtensions": true,
 		"moduleResolution": "bundler"
 	},
 	"include": ["types/globals.d.ts", "types/intrinsics.d.ts", "**/*.wa.ts"]

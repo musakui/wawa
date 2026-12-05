@@ -167,6 +167,8 @@ export interface MemoryDecl {
 	max?: number
 	exported?: string
 	from?: { module: string; field: string }
+	/** True when declared in a `.d.ts` file; omitted from output if unused by the module. */
+	ambient?: boolean
 	node?: Node
 }
 
@@ -394,6 +396,8 @@ export interface LowerContext {
 	module: Module
 	/** The function a plain function is wrapped in to be a value, by the plain function's name */
 	thunks: Map<string, string>
+	/** Imported functions from other `.wa.ts` files, keyed by their declaration */
+	importedFuncs: Map<FunctionDeclaration, string>
 	/** Nodes the syntax pass already reported, which lowering leaves alone */
 	rejected: ReadonlyMap<Node, unknown>
 	/** The fields of each struct class, read once from its declaration */

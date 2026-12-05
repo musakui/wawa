@@ -1,0 +1,4 @@
+{
+	"extends": "../tsconfig.wa.json",
+	"include": ["../types/globals.d.ts", "../types/intrinsics.d.ts", "./env.d.ts", "./**/*.wa.ts"]
+}

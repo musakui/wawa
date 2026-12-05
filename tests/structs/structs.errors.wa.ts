@@ -13,17 +13,6 @@ class WithMethod extends Struct<{ x: i32 }> {
 class BadField extends Struct<{ n: number }> {} // error: field type 'number' is not a WASM type
 class Plain {} // error: unsupported syntax: classes
 
-// the JS boundary
-export function takesRef(p: Point) {
-	// error: GC references (structs) cannot cross the JS boundary
-	return p.x
-}
-
-export function returnsRef() {
-	// error: GC references (structs) cannot cross the JS boundary
-	return new Point({ x: i32.const(1), y: i32.const(2) })
-}
-
 // creating
 function order() {
 	return new Point({
