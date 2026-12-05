@@ -1,0 +1,5 @@
+{
+	"extends": "../tsconfig.wa.json",
+	"include": ["../types/globals.d.ts", "../types/intrinsics.d.ts", "./*/*.wa.ts"],
+	"exclude": ["./type-error"]
+}
