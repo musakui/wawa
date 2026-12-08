@@ -1,0 +1,12 @@
+{
+	"compilerOptions": {
+		"noEmit": true,
+		"allowJs": true,
+		"checkJs": true,
+		"target": "esnext",
+		"skipLibCheck": true,
+		"moduleResolution": "bundler",
+		"types": ["node"]
+	},
+	"include": ["lib"]
+}

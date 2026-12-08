@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["oxc", "typescript", "unicorn", "import", "node", "jsdoc"],
+	"categories": {
+		"suspicious": "warn",
+		"correctness": "error"
+	},
+	"env": {
+		"node": true,
+		"es2025": true
+	},
+	"ignorePatterns": ["tests/*.wa.ts"],
+	"overrides": [
+		{
+			"files": ["types/index.d.ts"],
+			"rules": { "import/no-unassigned-import": "off" }
+		}
+	]
+}

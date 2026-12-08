@@ -1,0 +1,23 @@
+{
+	"name": "@musakui/wawa",
+	"version": "0.0.0",
+	"type": "module",
+	"imports": {
+		"#/*": "./lib/*"
+	},
+	"scripts": {
+		"lint": "oxlint",
+		"fmt": "oxfmt",
+		"fmt:check": "oxfmt --check",
+		"test:watch": "node --test --watch",
+		"test": "node --test"
+	},
+	"devDependencies": {
+		"@bytecodealliance/jco": "^1.43.0",
+		"@types/node": "^26.6.10",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
+		"typescript": "7.0.2",
+		"vite": "^8.4.0"
+	}
+}
