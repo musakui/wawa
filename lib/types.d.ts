@@ -127,10 +127,14 @@ export interface FnState {
 
 /** The literals that an intrinsic group makes, by a call of the function named `name` */
 export interface Literal {
+	/** The name of the function that makes it */
+	name: 'const' | 'of'
 	/** The type of each literal */
 	lane: 'i32' | 'i64' | 'f32' | 'f64'
 	/** How many literals the call takes */
 	count: number
+	/** Which lane shape it makes, for `of` */
+	shape?: string
 	/** Whether a literal must be a whole number (`Integer`) */
 	int: boolean
 	/** Whether a literal may be a bigint */
