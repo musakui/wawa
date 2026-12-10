@@ -1,0 +1,9 @@
+{
+	"compilerOptions": {
+		"noLib": true,
+		"noEmit": true,
+		"noImplicitReturns": true,
+		"allowImportingTsExtensions": true,
+		"moduleResolution": "bundler"
+	}
+}
