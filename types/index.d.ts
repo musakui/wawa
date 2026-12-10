@@ -1,6 +1,9 @@
 import './globals'
 import './intrinsics/core'
 import './intrinsics/math'
+import './intrinsics/bitwise'
+import './intrinsics/compare'
+import './intrinsics/convert'
 
 import './intrinsics/simd'
 import './intrinsics/simd-i8x16'
