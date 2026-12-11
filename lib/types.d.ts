@@ -21,10 +21,22 @@ export interface Diagnostic {
 /** What lowering produced for something it could not translate. It never reaches the printer. */
 export type Invalid = { kind: 'invalid' }
 
+/** A reference: the name of what it points to, e.g. `$Foo`, with a `?` after it when it can be null. */
+export type RefType = `$${string}`
+
 /** What a local, parameter or result can hold */
-export type ValType = WasmType
+export type ValType = WasmType | RefType
 
 export type ValOrVoid = ValType | 'void'
+
+/** A field stored in fewer bits than its `i32` type, and how it is read back */
+export interface Packed {
+	storage: 'i8' | 'i16'
+	sign: 's' | 'u'
+}
+
+/** What is stored: a value type, or a packed `i8` or `i16` */
+export type StorageType = ValType | 'i8' | 'i16'
 
 /** An instruction in WASM. A feature adds what it needs by merging into this. */
 export interface OpExpr {
