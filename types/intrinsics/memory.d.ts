@@ -53,6 +53,12 @@ declare namespace Instructions {
 
 		/** Copy `length` bytes from `source` to `dest`, which may overlap */
 		function copy(dest: i32, source: i32, length: i32, mem?: MemCopy): void
+
+		/**
+		 * Copy `length` bytes of a passive segment, from `offset` in it, to `dest`. Traps if either
+		 * range is out of bounds, or if the segment was dropped and the range is not empty.
+		 */
+		function init(dest: i32, segment: PassiveData, offset: i32, length: i32, mem?: MemRef): void
 	}
 
 	namespace i32 {

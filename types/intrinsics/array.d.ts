@@ -46,4 +46,10 @@ declare namespace array {
 		sourceIndex: i32,
 		count: i32,
 	): void
+
+	/** Makes an array of `length` elements from the bytes of a passive segment. */
+	function new_data<T extends ConstArr<unknown>>(segment: PassiveData, offset: i32, length: i32): T
+
+	/** Fills `count` elements from `index` with the bytes of a passive segment. */
+	function init_data<E>(a: Arr<E>, index: i32, segment: PassiveData, offset: i32, count: i32): void
 }
