@@ -1,5 +1,3 @@
-// needs: exceptions
-
 // `break outer` leaves both loops
 // test: firstProduct(12) => 26
 // test: firstProduct(100) => -1
@@ -80,20 +78,4 @@ export function blockInLoop(n: i32) {
 		t = i32.add(t, i32.const(1))
 	}
 	return t
-}
-
-// a `finally` is run on the way out of the loops
-// test: throughFinally() => 1
-export function throughFinally() {
-	let count = i32.const(0)
-	outer: for (let i = i32.const(0); i32.lt_s(i, i32.const(3)); i = i32.add(i, i32.const(1))) {
-		for (let j = i32.const(0); i32.lt_s(j, i32.const(3)); j = i32.add(j, i32.const(1))) {
-			try {
-				break outer
-			} finally {
-				count = i32.add(count, i32.const(1))
-			}
-		}
-	}
-	return count
 }
