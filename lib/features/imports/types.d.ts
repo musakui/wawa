@@ -8,6 +8,8 @@ export interface Import {
 	name: string
 	params: ValType[]
 	results: ValType[]
+	/** The function type it is declared as */
+	type?: string
 	node?: Node
 }
 
