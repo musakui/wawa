@@ -116,7 +116,7 @@ const globalSum = Struct.create<Point>({ x: i32.const(1), y: i32.add(i32.const(1
 // a `Point` is wanted in TypeScript, so it is the comparison that has to say no
 function compareShapes(p: Point, w: Wide) {
 	if (p === w) {
-		// error: unsupported syntax: BinaryExpression
+		// error: a comparison needs the same type
 		return struct.get(p, 'x')
 	}
 	return struct.get(p, 'y')

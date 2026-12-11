@@ -5,6 +5,15 @@ import type { Expr, LocalInfo, LowerContext, Printer, Stmt, ValType } from '#/ty
 export interface Hooks {
 	/** Take a unique WAT name for a local or parameter */
 	declare(c: LowerContext, id: Identifier, type: ValType, isParam: boolean): LocalInfo | undefined
+	/** A property read as a value, or nothing if `node` is not one that a feature lowers */
+	field(c: LowerContext, node: PropertyAccessExpression): Expr | undefined
+	/** `p.x = value`. Returns false if the target is not one, and nothing was lowered. */
+	assignField(
+		c: LowerContext,
+		left: PropertyAccessExpression,
+		right: Expression,
+		out: Stmt[],
+	): boolean
 }
 
 /** A part of the language that can be left out */

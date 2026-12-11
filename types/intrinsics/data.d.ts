@@ -4,11 +4,20 @@
  */
 declare class ActiveData {
 	private readonly __active: never
+
+	/** Where the bytes start in the memory, a constant. `Data.offset(s)` is the same. */
+	readonly offset: i32
+
+	/** The number of bytes, a constant. `Data.length(s)` is the same. */
+	readonly length: i32
 }
 
 /** A passive segment: bytes the module keeps until an instruction copies them into a memory */
 declare class PassiveData {
 	private readonly __passive: never
+
+	/** The number of bytes, a constant. `Data.length(s)` is the same. */
+	readonly length: i32
 }
 
 /** Bytes in the module that are not code */

@@ -7,6 +7,8 @@ type ArrElem<T> = T extends ConstArr<infer E> ? E : never
 /** An array whose elements cannot be assigned. */
 interface ConstArr<E> {
 	readonly [arrBrand]: E
+	/** The number of elements. `array.len(a)` is the same. */
+	readonly length: i32
 }
 
 /** An array whose elements can be assigned. */
