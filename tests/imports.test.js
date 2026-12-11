@@ -12,6 +12,7 @@ describe('imports', () => {
 		const logged = []
 		const run = await instantiate('imports.wa.ts', {
 			env: { log: (/** @type {number} */ n) => logged.push(n) },
+			Host: { sin: Math.sin },
 		})
 		run('wave', 1)
 		assert.deepEqual(logged, [1])
