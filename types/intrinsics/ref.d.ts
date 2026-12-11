@@ -12,7 +12,7 @@ type u16 = i32
 /** Sign-extended 16 bits */
 type s16 = i32
 
-type HeapRef = Struct
+type HeapRef = Struct | ConstArr<unknown>
 
 declare namespace ref {
 	/** Whether a reference is null */
