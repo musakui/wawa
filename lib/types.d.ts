@@ -72,6 +72,9 @@ export interface Printing {
 	body(stmts: Stmt[]): Sexp[]
 }
 
+/** A part of a module a printer prints */
+export type Section = (m: Module, p: Printing) => Sexp[]
+
 /** What a feature prints: the forms of IR it adds. */
 export interface Printer {
 	exprs?: { [K in ValidExpr['kind']]?: (e: Extract<ValidExpr, { kind: K }>, p: Printing) => Sexp }
