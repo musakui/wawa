@@ -1,0 +1,5 @@
+{
+	"extends": "../../tsconfig.wa.json",
+	"compilerOptions": { "types": ["../../types/index.d.ts"] },
+	"include": ["./*.wa.ts"]
+}

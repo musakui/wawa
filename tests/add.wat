@@ -1,0 +1,1 @@
+(module (func $add (param $a i32) (param $b i32) (result i32) (return (i32.add (local.get $a) (local.get $b)))) (func $main (export "main") (result i32) (local $x i32) (local $y i32) (local.set $x (i32.const 10)) (local.set $y (i32.const 20)) (return (call $add (local.get $x) (local.get $y)))))
