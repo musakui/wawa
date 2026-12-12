@@ -108,6 +108,8 @@ export interface Func {
 	/** Locals declared after the params */
 	locals: Param[]
 	body: Stmt[]
+	/** The function type it is declared as */
+	type?: string
 	/** For diagnostics */
 	node?: Node
 }
@@ -193,4 +195,15 @@ export interface LowerContext {
 	args: { [K in keyof ArgKinds]?: ArgKind<K> }
 	/** Set while lowering a function body */
 	fn?: FnState
+}
+
+/** A function type, as a value */
+export interface FuncSig {
+	/** What the type name is built from, e.g. `i32.i32.to.i32` */
+	body: string
+	/** The WAT function type, `$fn.i32.i32.to.i32`, which is also the type of a value */
+	name: RefType
+	params: ValType[]
+	/** Empty for a function that gives nothing back, and two or more for a tuple */
+	results: ValType[]
 }
