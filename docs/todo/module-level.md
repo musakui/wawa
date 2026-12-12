@@ -1,0 +1,9 @@
+# Module-level features
+
+Checked against the module and validation chapters of the WebAssembly 3.0 core spec.
+
+- **Global initializers.** A module-level `const` or `let` is initialized with a `*.const` call, `v128.const`, a `Struct.create` of constants (`struct.new`, with `ref.null` for a nullable field), or an `Arr.create`, `Arr.filled` or `Arr.of` of constants (`array.new_default`, `array.new` and `array.new_fixed`). The spec allows more in a constant expression: `i32.add`, `i32.sub` and `i32.mul` and their `i64` forms, `ref.func`, `ref.i31`, `any.convert_extern`, `extern.convert_any`, and `global.get` with restrictions on which globals it may read. Arithmetic on constants is the useful part, for example one constant defined in terms of another. It would also let an array's length or a struct's field be written in terms of a constant, and `nonConstant` in `lib/features/globals/lower.js` is where the allowed kinds are listed.
+- **Importing a global.** `declare const x: i32` is rejected ("only memories can be declared with `declare const` so far"), and only memories can be imported that way. The spec allows importing a global of either mutability, and an immutable global import and a mutable one would map to `declare const` and `declare let`, as in [esm-integration.md](esm-integration.md).
+- **Importing a tag or a table.** The spec has five kinds of import and export: functions, tables, memories, globals and tags. Importing tags waits on the cross-file work in [imports-and-cross-file.md](imports-and-cross-file.md), and tables on [tables.md](tables.md).
+- **Exporting a mutable global.** The spec allows it, and `export let` compiles. No test instantiates one, so check what the JS side sees (`WebAssembly.Global`) and add a fixture.
+- **Export names.** An export name that differs from the TS identifier, for example `_start` or a name that is not a valid identifier. Also in [wasi.md](wasi.md).
