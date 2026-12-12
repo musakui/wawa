@@ -1,2 +1,2 @@
 enum E {} // error: EnumDeclaration
-interface I {} // error: InterfaceDeclaration
+interface I {} // error: unsupported syntax: interfaces
