@@ -25,7 +25,7 @@ export type Invalid = { kind: 'invalid' }
 export type RefType = `$${string}`
 
 /** What a local, parameter or result can hold */
-export type ValType = WasmType | RefType
+export type ValType = WasmType | RefType | 'exnref'
 
 export type ValOrVoid = ValType | 'void'
 
