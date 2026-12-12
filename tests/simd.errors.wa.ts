@@ -37,3 +37,12 @@ function shapeAsResult(v: v128): i32x4 {
 	// error: is not a WASM type
 	return v
 }
+
+export function lanes(n: i32) {
+	const v = i32x4.splat(n)
+	if (i32x4.splat(n)) {
+		// error: condition must be i32, got v128
+		return n
+	}
+	return v128.any_true(internal(v, v))
+}
