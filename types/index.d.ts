@@ -1,3 +1,11 @@
 import './globals'
 import './intrinsics/core'
 import './intrinsics/math'
+
+import './intrinsics/simd'
+import './intrinsics/simd-i8x16'
+import './intrinsics/simd-i16x8'
+import './intrinsics/simd-i32x4'
+import './intrinsics/simd-i64x2'
+import './intrinsics/simd-f32x4'
+import './intrinsics/simd-f64x2'
