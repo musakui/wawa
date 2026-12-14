@@ -1,5 +1,6 @@
 {
 	"compilerOptions": {
+		"types": ["@musakui/wawa/types"],
 		"noLib": true,
 		"noEmit": true,
 		"noImplicitReturns": true,
