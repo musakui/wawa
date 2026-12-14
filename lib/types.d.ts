@@ -113,6 +113,8 @@ export interface Func {
 	results: ValType[]
 	/** Locals declared after the params */
 	locals: Param[]
+	/** The function type it is declared as */
+	type?: string
 	body: Stmt[]
 	/** For diagnostics */
 	node?: Node
@@ -206,4 +208,13 @@ export interface LowerContext {
 	args: { [K in keyof ArgKinds]?: ArgKind<K> }
 	/** Set while lowering a function body */
 	fn?: FnState
+}
+
+/** A function type, as a value */
+export interface FuncSig {
+	id: RefType
+	body: string
+	params: ValType[]
+	/** Empty for a function that gives nothing back, and two or more for a tuple */
+	results: ValType[]
 }

@@ -8,6 +8,7 @@ export interface Import {
 	name: string
 	params: ValType[]
 	results: ValType[]
+	type?: string
 	node?: Node
 }
 
