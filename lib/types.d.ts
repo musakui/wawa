@@ -2,7 +2,7 @@ import type { Symbol as TsSymbol } from 'typescript/unstable/sync'
 
 import type { WasmType } from './intrinsics'
 
-import type { Hooks } from './features/types'
+import type { ArgKind, ArgKinds, CallForm, Feature, Hooks } from './features/types'
 import type { openProject, Node, SourceFile, SyntaxKind } from './ts/adapter'
 
 export * from './features/types'
@@ -176,6 +176,12 @@ export interface LowerContext {
 	statements: Map<SyntaxKind, ((c: LowerContext, node: Node, out: Stmt[]) => boolean | void)[]>
 	/** How the module-level declarations that features add are lowered */
 	declarations: Map<SyntaxKind, ((c: LowerContext, node: Node) => boolean | void)[]>
+	/** What each feature keeps while it lowers this file, by feature */
+	state: Map<Feature, unknown>
+	/** What features do with calls of statics, by `Class.method` */
+	calls: Map<string, CallForm>
+	/** How the features read the arguments that are not values, by kind */
+	args: { [K in keyof ArgKinds]?: ArgKind<K> }
 	/** Set while lowering a function body */
 	fn?: FnState
 }
