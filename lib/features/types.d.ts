@@ -2,6 +2,7 @@ import type {
 	Identifier,
 	Node,
 	SyntaxKind,
+	Symbol as TsSymbol,
 	VariableDeclaration,
 	VariableDeclarationList,
 } from '#/ts/adapter.js'
@@ -13,6 +14,8 @@ export interface Hooks {
 	declare(c: LowerContext, id: Identifier, type: ValType, isParam: boolean): LocalInfo | undefined
 	/** Checks that need the whole file, run once it is lowered */
 	finish(c: LowerContext): void
+	/** A name that is not a variable, which a feature may give a meaning to */
+	reference(c: LowerContext, node: Node, symbol: TsSymbol): Expr | undefined
 }
 
 /** A part of the language that can be left out */
