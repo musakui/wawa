@@ -6,6 +6,8 @@
 // spelled the same are two types too
 // wat: /\(type \$fn\.<?_ue9_\.to\.i32\S* \(func \(param \(ref \$_ue9_\)\)/
 // wat: /\(type \$fn\.<?_ue9_\.to\.i32\S*_2 \(func \(param \(ref \$_ue9__2\)\)/
+// a test or a cast names the renamed type too
+// wat: /\(ref\.test \(ref \$_ue9__2\)/
 interface é extends Struct {
 	a: i32
 }
@@ -28,4 +30,10 @@ export function both() {
 	const x = Struct.create<é>({ a: i32.const(5) })
 	const y = Struct.create<_ue9_>({ b: i32.const(7) })
 	return i32.add(f(x), g(y))
+}
+
+// test: isSecond() => 1
+export function isSecond() {
+	const y = Struct.create<_ue9_>({ b: i32.const(7) })
+	return ref.test<_ue9_>(y)
 }

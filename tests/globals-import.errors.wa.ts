@@ -1,4 +1,5 @@
 export const reexported = Global.import<i32>() // error: cannot be exported
+const wide = Global.import<anyref>() // error: only `externref` and `funcref`
 const untyped = Global.import() // error: needs its type
 const dynamic = Global.import<i32>(`a${'b'}`) // error: must be string literals
 const shared = Global.import<i32>(),

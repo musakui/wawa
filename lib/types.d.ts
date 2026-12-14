@@ -131,6 +131,13 @@ export interface HeapNames {
 	get(id: string): string | undefined
 }
 
+export interface Defined {
+	/** What a type defines */
+	kind(heap: string): 'struct' | 'array' | 'func' | undefined
+	/** Extended type */
+	parent?(heap: string): string | undefined
+}
+
 /** A WAT s-expression: a head followed by atoms and nested lists */
 export type Sexp = string | Sexp[]
 

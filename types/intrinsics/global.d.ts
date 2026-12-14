@@ -1,4 +1,4 @@
-type ImportedGlobal = i32 | i64 | f32 | f64 | v128
+type ImportedGlobal = i32 | i64 | f32 | f64 | v128 | externref | funcref | null
 
 declare class Global {
 	private readonly __global: never
