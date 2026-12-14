@@ -12,7 +12,7 @@ type u16 = i32
 /** Sign-extended 16 bits */
 type s16 = i32
 
-type eqref = Struct
+type eqref = Struct | AnyArr
 
 declare namespace ref {
 	/** Whether two references are the same. nulls are considered equal */
