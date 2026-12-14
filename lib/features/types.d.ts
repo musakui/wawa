@@ -16,4 +16,6 @@ export interface Feature {
 	requires?: string[]
 	expressions?: [SyntaxKind, (c: LowerContext, node: Node) => Expr][]
 	statements?: [SyntaxKind, (c: LowerContext, node: Node, out: Stmt[]) => boolean | void][]
+	/** Lowering of the module-level declarations it adds, by `SyntaxKind`. Return `false` to pass. */
+	declarations?: [SyntaxKind, (c: LowerContext, node: Node) => boolean | void][]
 }

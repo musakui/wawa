@@ -72,11 +72,16 @@ export interface Printing {
 	body(stmts: Stmt[]): Sexp[]
 }
 
+/** A part of a module a printer prints */
+export type Section = (m: Module, p: Printing) => Sexp[]
+
 /** What a feature prints: the forms of IR it adds. */
 export interface Printer {
 	exprs?: { [K in ValidExpr['kind']]?: (e: Extract<ValidExpr, { kind: K }>, p: Printing) => Sexp }
 
 	stmts?: { [K in Stmt['kind']]?: (s: Extract<Stmt, { kind: K }>, p: Printing) => Sexp[] }
+
+	imports?: Section
 }
 
 export interface Param {
@@ -169,6 +174,8 @@ export interface LowerContext {
 	expressions: Map<SyntaxKind, (c: LowerContext, node: Node) => Expr>
 	/** How the statements that features add are lowered */
 	statements: Map<SyntaxKind, ((c: LowerContext, node: Node, out: Stmt[]) => boolean | void)[]>
+	/** How the module-level declarations that features add are lowered */
+	declarations: Map<SyntaxKind, ((c: LowerContext, node: Node) => boolean | void)[]>
 	/** Set while lowering a function body */
 	fn?: FnState
 }
