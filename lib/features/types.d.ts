@@ -41,6 +41,8 @@ export interface CallForm {
 	value?(c: LowerContext, call: CallExpression): Expr
 	/** The call used as a statement */
 	effect?(c: LowerContext, call: CallExpression, out: Stmt[]): void
+	/** The call may initialize a module-level `const` or `let` */
+	constant?: boolean
 }
 
 /** Lowers one declarator of a module-level variable statement that a feature owns */

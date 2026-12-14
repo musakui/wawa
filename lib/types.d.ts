@@ -1,6 +1,7 @@
 import type { Symbol as TsSymbol } from 'typescript/unstable/sync'
 
 import type { WasmType } from './intrinsics'
+import type { PackedType } from './lower/context'
 
 import type { ArgKind, ArgKinds, CallForm, Feature, Hooks } from './features/types'
 import type { openProject, Node, SourceFile, SyntaxKind } from './ts/adapter'
@@ -21,8 +22,14 @@ export interface Diagnostic {
 /** What lowering produced for something it could not translate. It never reaches the printer. */
 export type Invalid = { kind: 'invalid' }
 
+/** A reference: the identity of what it points to, with a `?` after it when it can be null. */
+export type RefType = `$${string}` | `@${string}`
+
 /** What a local, parameter or result can hold */
-export type ValType = WasmType
+export type ValType = WasmType | RefType
+
+/** What is stored: a value type, or a packed `i8` or `i16` */
+export type StorageType = ValType | PackedType
 
 export type ValOrVoid = ValType | 'void'
 
@@ -36,6 +43,8 @@ export interface OpExpr {
 	attrs?: string[]
 	/** Literal immediates encoded in the instruction (e.g. lane indexes) */
 	imms?: (number | bigint)[]
+	/** Allowed in a module-level initializer, as long as its operands are constants too */
+	constant?: boolean
 	args: Expr[]
 }
 
@@ -70,6 +79,10 @@ export interface Printing {
 	/** One statement, which can be more than one instruction */
 	stmt(s: Stmt): Sexp[]
 	body(stmts: Stmt[]): Sexp[]
+	/** A type as WAT spells it, with the names the module gives its defined types */
+	type(t: StorageType): Sexp
+	/** The `(result ...)` clause for these types, or nothing for none */
+	results(types: readonly ValType[]): Sexp[]
 }
 
 /** A part of a module a printer prints */
@@ -82,6 +95,9 @@ export interface Printer {
 	stmts?: { [K in Stmt['kind']]?: (s: Extract<Stmt, { kind: K }>, p: Printing) => Sexp[] }
 
 	imports?: Section
+
+	/** Type definitions, and whether they refer to each other, which needs a `rec` group */
+	types?(m: Module): { defs: Sexp[]; linked: boolean }
 }
 
 export interface Param {
@@ -105,6 +121,12 @@ export interface Func {
 /** One `.wa.ts` file */
 export interface Module {
 	funcs: Func[]
+	heapNames?: HeapNames
+}
+
+/** The WAT names of a module's defined types, unique within it */
+export interface HeapNames {
+	get(id: string): string | undefined
 }
 
 /** A WAT s-expression: a head followed by atoms and nested lists */
